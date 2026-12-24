@@ -27,16 +27,18 @@
       line-height:1.7;
       position:relative;
     }
-    .watermark-layer{
+    .center-watermark{
       position:fixed;
-      inset:0;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      width:min(58vw,360px);
+      height:auto;
+      opacity:0.06;
       pointer-events:none;
-      z-index:0;
-      opacity:0.05;
-      background-image:url("./assets/sarina-watermark.png?v=1");
-      background-repeat:no-repeat;
-      background-position:center;
-      background-size:min(52vw, 340px) auto;
+      z-index:2;
+      filter:grayscale(35%) contrast(90%);
+      user-select:none;
     }
     header,nav,main,footer{
       position:relative;
@@ -274,9 +276,9 @@
     .reveal{animation:fadeUp .8s ease both;}
     @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:600px){
-      .watermark-layer{
-        opacity:0.04;
-        background-size:65vw auto;
+      .center-watermark{
+        width:min(72vw,240px);
+        opacity:0.05;
       }
       header{justify-content:center;text-align:center}
       .brand{justify-content:center}
@@ -291,7 +293,7 @@
   </style>
 </head>
 <body>
-  <div class="watermark-layer" aria-hidden="true"></div>
+  <img src="assets/sarina-watermark.png?v=2" alt="" aria-hidden="true" class="center-watermark">
 
   <header>
     <div class="brand">
@@ -484,4 +486,29 @@
 
   <footer>
     <h2>Sarina Stores</h2>
-    <p data-bn="মদনপুর ও খরিবাড়ি | 9051532464"
+    <p data-bn="মদনপুর ও খরিবাড়ি | 9051532464" data-en="Madanpur & Kharibari | 9051532464" data-hi="मदनपुर और खड़ीबाड़ी | 9051532464">মদনপুর ও খরিবাড়ি | 9051532464</p>
+    <p><a href="https://www.instagram.com/sarina_stores?gwpx=MXEyMWF1emt6YWFkaA==" target="_blank" rel="noopener noreferrer">Instagram: @sarina_stores</a></p>
+    <p>© 2026 Sarina Stores. All Rights Reserved.</p>
+    <p>🌿 Smart Fish Farming Information</p>
+  </footer>
+
+  <script>
+    function changeLanguage(){
+      const lang = document.getElementById('language').value;
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+      document.documentElement.lang = lang;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('reveal');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.card,.feature,.company').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
