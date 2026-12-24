@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#087f69">
+  <meta name="theme-color" content="#0369a1">
+  <link rel="icon" type="image/png" href="assets/sarina-logo.png?v=2">
   <title>Sarina Stores | Smart Fish Farming</title>
-    <link rel="icon" type="image/png" href="assets/sarina-logo.png">
-  
   <style>
     :root{
-      --green:#087f69;
-      --dark:#063f35;
-      --light:#e9f8f1;
+      --blue:#0369a1;
+      --dark:#0c4a6e;
+      --accent:#ea580c;
+      --accent-hover:#c2410c;
+      --accent-light:#ffedd5;
+      --light:#e0f2fe;
       --white:#ffffff;
-      --text:#173b35;
-      --shadow:0 10px 35px rgba(0,70,50,.09);
+      --text:#0f172a;
+      --shadow:0 10px 35px rgba(3,105,161,.12);
     }
     *{box-sizing:border-box;scroll-behavior:smooth}
     body{
       margin:0;
       font-family:Arial,"Noto Sans Bengali",sans-serif;
-      background:#f6fbf8;
+      background:#f4f9fd;
       color:var(--text);
       line-height:1.7;
     }
     header{
-      background:linear-gradient(135deg,#043e32,#087f69,#19ad82);
+      background:linear-gradient(135deg,#082f49,#0369a1,#0ea5e9);
       color:white;
       padding:22px 7%;
       display:flex;
@@ -33,9 +35,20 @@
       align-items:center;
       flex-wrap:wrap;
       gap:15px;
+      border-bottom:4px solid var(--accent);
+    }
+    .brand{display:flex;align-items:center;gap:12px;}
+    .brand-logo{
+      width:54px;
+      height:54px;
+      border-radius:12px;
+      object-fit:cover;
+      background:#ffffff;
+      padding:4px;
+      border:2px solid #fed7aa;
     }
     .brand h1{font-size:30px;margin:0;letter-spacing:.5px;}
-    .brand p{margin:0;color:#d8fff0}
+    .brand p{margin:0;color:#e0f2fe}
     .lang{
       padding:10px 15px;
       border:1px solid #ffffff55;
@@ -45,7 +58,7 @@
       font-size:15px;
       cursor:pointer;
     }
-    .lang option{color:#173b35}
+    .lang option{color:#0f172a}
     nav{
       background:#ffffff;
       padding:14px 5%;
@@ -56,16 +69,16 @@
       position:sticky;
       top:0;
       z-index:100;
-      box-shadow:0 4px 15px #003b2910;
+      box-shadow:0 4px 15px rgba(8,47,73,.08);
     }
     nav a{
-      color:#174c3f;
+      color:#0c4a6e;
       text-decoration:none;
       font-weight:bold;
       font-size:14px;
       transition:.3s;
     }
-    nav a:hover{color:#10a77c}
+    nav a:hover{color:var(--accent)}
     .hero{
       min-height:460px;
       padding:80px 8%;
@@ -73,29 +86,30 @@
       align-items:center;
       justify-content:center;
       text-align:center;
-      background:linear-gradient(135deg,rgba(3,64,49,.92),rgba(5,139,101,.78)),url("https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=1600");
+      background:linear-gradient(135deg,rgba(8,47,73,.92),rgba(3,105,161,.78)),url("https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=1600");
       background-size:cover;
       background-position:center;
       color:white;
     }
     .hero-content{max-width:760px}
     .hero h2{font-size:clamp(32px,5vw,55px);line-height:1.25;margin:0 0 20px;}
-    .hero p{font-size:18px;color:#e1fff3;margin-bottom:30px;}
+    .hero p{font-size:18px;color:#e0f2fe;margin-bottom:30px;}
     .hero-btn{
       display:inline-block;
-      padding:13px 27px;
+      padding:13px 28px;
       border-radius:30px;
-      background:white;
-      color:#087f69;
+      background:var(--accent);
+      color:#ffffff;
       font-weight:bold;
       text-decoration:none;
       transition:.3s;
+      box-shadow:0 8px 20px rgba(234,88,12,.35);
     }
-    .hero-btn:hover{background:#caffdf;transform:translateY(-4px);}
+    .hero-btn:hover{background:var(--accent-hover);transform:translateY(-4px);}
     .container{max-width:1150px;margin:auto;padding:65px 20px;}
     .section-title{text-align:center;margin-bottom:35px;}
-    .section-title h2{font-size:32px;color:#075e50;margin:0;}
-    .section-title p{color:#668077}
+    .section-title h2{font-size:32px;color:#0c4a6e;margin:0;}
+    .section-title p{color:#475569}
     .features{
       display:grid;
       grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -109,11 +123,11 @@
       box-shadow:var(--shadow);
       text-align:center;
       transition:.3s;
-      border-bottom:4px solid #0b9875;
+      border-bottom:4px solid var(--accent);
     }
     .feature:hover{transform:translateY(-7px);}
     .feature-icon{font-size:38px}
-    .feature h3{color:#087f69;margin:10px 0}
+    .feature h3{color:var(--blue);margin:10px 0}
     .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px;}
     .card{background:white;padding:27px;border-radius:18px;box-shadow:var(--shadow);transition:.3s;}
     .card:hover{transform:translateY(-5px)}
@@ -123,20 +137,21 @@
       border-radius:14px;
       display:grid;
       place-items:center;
-      background:#e0f7eb;
-      color:#087f69;
+      background:var(--accent-light);
+      color:var(--accent);
       font-size:20px;
       font-weight:bold;
     }
-    .card h3{color:#087f69;margin-bottom:10px}
+    .card h3{color:var(--blue);margin-bottom:10px}
     .tip{
-      background:linear-gradient(120deg,#e1f8ed,#f1fff7);
+      background:linear-gradient(120deg,#fff7ed,#f0f9ff);
       padding:28px;
-      border-left:5px solid #0a9b72;
+      border-left:5px solid var(--accent);
       border-radius:14px;
       margin-top:30px;
     }
-    .companies-section{background:#eaf7f1;padding:65px 20px;}
+    .tip h3{color:var(--accent-hover);margin-top:0;}
+    .companies-section{background:#e8f4fc;padding:65px 20px;}
     .companies{
       max-width:1100px;
       margin:auto;
@@ -151,22 +166,23 @@
       text-align:center;
       box-shadow:var(--shadow);
       transition:.3s;
+      border-bottom:3px solid transparent;
     }
-    .company:hover{transform:translateY(-6px)}
+    .company:hover{transform:translateY(-6px);border-bottom-color:var(--accent);}
     .company img{width:100%;height:100px;object-fit:contain;margin-bottom:15px;}
     .logo-fallback{
       width:95px;
       height:95px;
       border-radius:20px;
       margin:0 auto 15px;
-      background:linear-gradient(135deg,#087f69,#20b486);
+      background:linear-gradient(135deg,#0369a1,#f97316);
       color:white;
       display:grid;
       place-items:center;
       font-size:27px;
       font-weight:bold;
     }
-    .company h3{color:#075e50;font-size:18px;margin:5px 0;}
+    .company h3{color:#0c4a6e;font-size:18px;margin:5px 0;}
     .branches-grid{
       display:grid;
       grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
@@ -178,34 +194,36 @@
       border-radius:20px;
       padding:24px;
       box-shadow:var(--shadow);
-      border-top:4px solid #087f69;
+      border-top:4px solid var(--accent);
     }
-    .branch-card h3{margin:0 0 8px;color:#075e50;font-size:22px;}
-    .branch-card p{margin:6px 0;color:#355e55;}
+    .branch-card h3{margin:0 0 8px;color:#0c4a6e;font-size:22px;}
+    .branch-card p{margin:6px 0;color:#334155;}
     .branch-hours{
-      background:#f0faf5;
+      background:#fff7ed;
+      border-left:3px solid var(--accent);
       padding:10px 14px;
       border-radius:12px;
       font-size:14px;
       margin:10px 0 14px;
-      color:#174c3f;
+      color:#7c2d12;
     }
     .map-frame{
       width:100%;
       height:250px;
       border:0;
       border-radius:14px;
-      background:#e5f3ec;
+      background:#e0f2fe;
     }
     .contact-box{
       max-width:720px;
       margin:auto;
-      background:linear-gradient(135deg,#064d40,#0b9874);
+      background:linear-gradient(135deg,#0c4a6e,#0369a1);
       color:white;
       padding:40px 25px;
       border-radius:22px;
       text-align:center;
       box-shadow:var(--shadow);
+      border-bottom:5px solid var(--accent);
     }
     .contact-box h2{font-size:30px;margin-top:0;}
     .contact-box p{font-size:17px}
@@ -218,17 +236,30 @@
       font-weight:bold;
       transition:.3s;
     }
-    .call-btn{background:white;color:#087f69;}
-    .insta-btn{background:#04382f;color:white;border:1px solid #ffffff55;}
-    .call-btn:hover,.insta-btn:hover{transform:translateY(-3px);}
-    footer{background:#04382f;color:#d5eee5;text-align:center;padding:30px 15px;}
+    .call-btn{
+      background:var(--accent);
+      color:#ffffff;
+      box-shadow:0 6px 18px rgba(234,88,12,.35);
+    }
+    .insta-btn{background:#082f49;color:white;border:1px solid #ffffff55;}
+    .call-btn:hover{background:var(--accent-hover);transform:translateY(-3px);}
+    .insta-btn:hover{border-color:#fdba74;transform:translateY(-3px);}
+    footer{
+      background:#082f49;
+      color:#bae6fd;
+      text-align:center;
+      padding:30px 15px;
+      border-top:4px solid var(--accent);
+    }
     footer h2{color:white;margin:0}
     footer p{margin:7px}
-    footer a{color:#9cf7d5;text-decoration:none;font-weight:bold;}
+    footer a{color:#fdba74;text-decoration:none;font-weight:bold;}
+    footer a:hover{color:#ffffff;}
     .reveal{animation:fadeUp .8s ease both;}
     @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:600px){
       header{justify-content:center;text-align:center}
+      .brand{justify-content:center}
       .brand h1{font-size:26px}
       nav{gap:15px;padding:13px 8px}
       nav a{font-size:12px}
@@ -241,16 +272,12 @@
 </head>
 <body>
   <header>
-        <div class="brand" style="display:flex;align-items:center;gap:12px;">
-      <img src="assets/sarina-logo.png" alt="Sarina Stores Logo" style="width:52px;height:52px;border-radius:12px;object-fit:cover;background:#fff;padding:4px;" onerror="this.style.display='none'">
+    <div class="brand">
+      <img src="assets/sarina-logo.png?v=2" alt="Sarina Stores Logo" class="brand-logo" onerror="this.style.display='none'">
       <div>
         <h1>Sarina Stores</h1>
         <p data-bn="মাছ চাষের সঠিক পরামর্শ ও তথ্য" data-en="Smart Fish Farming Guidance & Info" data-hi="मछली पालन की सही सलाह व जानकारी">মাছ চাষের সঠিক পরামর্শ ও তথ্য</p>
       </div>
-        </div>
-    
-      <h1>🌿 Sarina Stores</h1>
-      <p data-bn="মাছ চাষের সঠিক পরামর্শ ও তথ্য" data-en="Smart Fish Farming Guidance & Info" data-hi="मछली पालन की सही सलाह व जानकारी">মাছ চাষের সঠিক পরামর্শ ও তথ্য</p>
     </div>
     <select class="lang" id="language" onchange="changeLanguage()">
       <option value="bn">বাংলা</option>
@@ -341,37 +368,37 @@
       <div class="companies">
         <div class="company">
           <img src="assets/provet.png" alt="Provet Pharma Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none">PP</div>
+          <div class="logo-fallback" style="display:none;background:#2f2d7e">PP</div>
           <h3>Provet Pharma</h3>
         </div>
         <div class="company">
           <img src="assets/biomed.png" alt="Biomed Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none">BM</div>
+          <div class="logo-fallback" style="display:none;background:#0e8a46">BM</div>
           <h3>Biomed</h3>
         </div>
         <div class="company">
           <img src="assets/himalaya.png" alt="Himalaya Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none">H</div>
+          <div class="logo-fallback" style="display:none;background:#0b6e68">H</div>
           <h3>Himalaya</h3>
         </div>
         <div class="company">
           <img src="assets/blueway.png" alt="Blueway Biotech Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none">BB</div>
+          <div class="logo-fallback" style="display:none;background:#1b3b72">BB</div>
           <h3>Blueway Biotech</h3>
         </div>
         <div class="company">
           <img src="assets/vetoquinol.png" alt="Vetoquinol Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none">V</div>
+          <div class="logo-fallback" style="display:none;background:#4c8c2b">V</div>
           <h3>Vetoquinol</h3>
         </div>
         <div class="company">
           <img src="assets/carecame.png" alt="Care Came Remedies Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none">CC</div>
+          <div class="logo-fallback" style="display:none;background:#d93829">CC</div>
           <h3>Care Came Remedies</h3>
         </div>
         <div class="company">
           <img src="assets/hitech.png" alt="Hi-Tech Pharma Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none">HT</div>
+          <div class="logo-fallback" style="display:none;background:#26377a">HT</div>
           <h3>Hi-Tech Pharma</h3>
         </div>
       </div>
