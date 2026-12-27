@@ -1,547 +1,1009 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0369a1">
-  <link rel="icon" type="image/png" href="assets/sarina-logo.png?v=3">
-  <title>Sarina Stores | Smart Fish Farming</title>
-  <style>
-    :root{
-      --blue:#0369a1;
-      --dark:#0c4a6e;
-      --accent:#ea580c;
-      --accent-hover:#c2410c;
-      --accent-light:#ffedd5;
-      --light:#e0f2fe;
-      --white:#ffffff;
-      --text:#0f172a;
-      --shadow:0 10px 35px rgba(3,105,161,.12);
-    }
-    *{box-sizing:border-box;scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:Arial,"Noto Sans Bengali",sans-serif;
-      background:#f4f9fd;
-      color:var(--text);
-      line-height:1.7;
-      position:relative;
-    }
-    .center-watermark{
-      position:fixed;
-      top:50%;
-      left:50%;
-      transform:translate(-50%,-50%);
-      width:min(62vw,340px);
-      height:min(62vw,340px);
-      border-radius:50%;
-      object-fit:cover;
-      overflow:hidden;
-      opacity:0.24;
-      pointer-events:none;
-      z-index:50;
-      filter:grayscale(8%) contrast(118%) saturate(115%);
-      user-select:none;
-    }
-    .center-watermark-text{
-      position:fixed;
-      top:50%;
-      left:50%;
-      transform:translate(-50%,-50%);
-      width:min(62vw,340px);
-      height:min(62vw,340px);
-      border-radius:50%;
-      display:grid;
-      place-items:center;
-      text-align:center;
-      padding:24px;
-      font-size:clamp(22px,4.2vw,42px);
-      font-weight:800;
-      letter-spacing:1px;
-      color:rgba(3,105,161,0.26);
-      border:3px dashed rgba(3,105,161,0.24);
-      pointer-events:none;
-      z-index:50;
-      user-select:none;
-    }
-    header,nav,main,footer{
-      position:relative;
-      z-index:1;
-    }
-    header{
-      background:linear-gradient(135deg,#082f49,#0369a1,#0ea5e9);
-      color:white;
-      padding:22px 7%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:15px;
-      border-bottom:4px solid var(--accent);
-    }
-    .brand{display:flex;align-items:center;gap:12px;}
-    .brand-logo{
-      width:54px;
-      height:54px;
-      border-radius:12px;
-      object-fit:cover;
-      background:#ffffff;
-      padding:4px;
-      border:2px solid #fed7aa;
-    }
-    .brand h1{font-size:30px;margin:0;letter-spacing:.5px;}
-    .brand p{margin:0;color:#e0f2fe}
-    .lang{
-      padding:10px 15px;
-      border:1px solid #ffffff55;
-      border-radius:10px;
-      background:#ffffff18;
-      color:white;
-      font-size:15px;
-      cursor:pointer;
-    }
-    .lang option{color:#0f172a}
-    nav{
-      background:#ffffff;
-      padding:14px 5%;
-      display:flex;
-      justify-content:center;
-      gap:32px;
-      flex-wrap:wrap;
-      position:sticky;
-      top:0;
-      z-index:100;
-      box-shadow:0 4px 15px rgba(8,47,73,.08);
-    }
-    nav a{
-      color:#0c4a6e;
-      text-decoration:none;
-      font-weight:bold;
-      font-size:14px;
-      transition:.3s;
-    }
-    nav a:hover{color:var(--accent)}
-    .hero{
-      min-height:460px;
-      padding:80px 8%;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      background:linear-gradient(135deg,rgba(8,47,73,.92),rgba(3,105,161,.78)),url("https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=1600");
-      background-size:cover;
-      background-position:center;
-      color:white;
-    }
-    .hero-content{max-width:760px}
-    .hero h2{font-size:clamp(32px,5vw,55px);line-height:1.25;margin:0 0 20px;}
-    .hero p{font-size:18px;color:#e0f2fe;margin-bottom:30px;}
-    .hero-btn{
-      display:inline-block;
-      padding:13px 28px;
-      border-radius:30px;
-      background:var(--accent);
-      color:#ffffff;
-      font-weight:bold;
-      text-decoration:none;
-      transition:.3s;
-      box-shadow:0 8px 20px rgba(234,88,12,.35);
-    }
-    .hero-btn:hover{background:var(--accent-hover);transform:translateY(-4px);}
-    .container{max-width:1150px;margin:auto;padding:65px 20px;}
-    .section-title{text-align:center;margin-bottom:35px;}
-    .section-title h2{font-size:32px;color:#0c4a6e;margin:0;}
-    .section-title p{color:#475569}
-    .features{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-      gap:20px;
-      margin-bottom:55px;
-    }
-    .feature{
-      background:white;
-      border-radius:18px;
-      padding:27px;
-      box-shadow:var(--shadow);
-      text-align:center;
-      transition:.3s;
-      border-bottom:4px solid var(--accent);
-    }
-    .feature:hover{transform:translateY(-7px);}
-    .feature-icon{font-size:38px}
-    .feature h3{color:var(--blue);margin:10px 0}
-    .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px;}
-    .card{background:white;padding:27px;border-radius:18px;box-shadow:var(--shadow);transition:.3s;}
-    .card:hover{transform:translateY(-5px)}
-    .card-number{
-      width:45px;
-      height:45px;
-      border-radius:14px;
-      display:grid;
-      place-items:center;
-      background:var(--accent-light);
-      color:var(--accent);
-      font-size:20px;
-      font-weight:bold;
-    }
-    .card h3{color:var(--blue);margin-bottom:10px}
-    .tip{
-      background:linear-gradient(120deg,#fff7ed,#f0f9ff);
-      padding:28px;
-      border-left:5px solid var(--accent);
-      border-radius:14px;
-      margin-top:30px;
-    }
-    .tip h3{color:var(--accent-hover);margin-top:0;}
-    .companies-section{background:#e8f4fc;padding:65px 20px;}
-    .companies{
-      max-width:1100px;
-      margin:auto;
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-      gap:20px;
-    }
-    .company{
-      background:white;
-      border-radius:18px;
-      padding:28px 15px;
-      text-align:center;
-      box-shadow:var(--shadow);
-      transition:.3s;
-      border-bottom:3px solid transparent;
-    }
-    .company:hover{transform:translateY(-6px);border-bottom-color:var(--accent);}
-    .company img{width:100%;height:100px;object-fit:contain;margin-bottom:15px;}
-    .logo-fallback{
-      width:95px;
-      height:95px;
-      border-radius:20px;
-      margin:0 auto 15px;
-      background:linear-gradient(135deg,#0369a1,#f97316);
-      color:white;
-      display:grid;
-      place-items:center;
-      font-size:27px;
-      font-weight:bold;
-    }
-    .company h3{color:#0c4a6e;font-size:18px;margin:5px 0;}
-    .branches-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-      gap:24px;
-      margin-bottom:32px;
-    }
-    .branch-card{
-      background:white;
-      border-radius:20px;
-      padding:24px;
-      box-shadow:var(--shadow);
-      border-top:4px solid var(--accent);
-    }
-    .branch-card h3{margin:0 0 8px;color:#0c4a6e;font-size:22px;}
-    .branch-card p{margin:6px 0;color:#334155;}
-    .branch-hours{
-      background:#fff7ed;
-      border-left:3px solid var(--accent);
-      padding:10px 14px;
-      border-radius:12px;
-      font-size:14px;
-      margin:10px 0 14px;
-      color:#7c2d12;
-    }
-    .map-frame{
-      width:100%;
-      height:250px;
-      border:0;
-      border-radius:14px;
-      background:#e0f2fe;
-    }
-    .contact-box{
-      max-width:720px;
-      margin:auto;
-      background:linear-gradient(135deg,#0c4a6e,#0369a1);
-      color:white;
-      padding:40px 25px;
-      border-radius:22px;
-      text-align:center;
-      box-shadow:var(--shadow);
-      border-bottom:5px solid var(--accent);
-    }
-    .contact-box h2{font-size:30px;margin-top:0;}
-    .contact-box p{font-size:17px}
-    .btn-group{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:16px;}
-    .call-btn,.wa-btn,.insta-btn{
-      display:inline-block;
-      padding:13px 26px;
-      border-radius:30px;
-      text-decoration:none;
-      font-weight:bold;
-      transition:.3s;
-    }
-    .call-btn{
-      background:var(--accent);
-      color:#ffffff;
-      box-shadow:0 6px 18px rgba(234,88,12,.35);
-    }
-    .wa-btn{
-      background:#16a34a;
-      color:#ffffff;
-      box-shadow:0 6px 18px rgba(22,163,74,.35);
-    }
-    .insta-btn{background:#082f49;color:white;border:1px solid #ffffff55;}
-    .call-btn:hover{background:var(--accent-hover);transform:translateY(-3px);}
-    .wa-btn:hover{background:#15803d;transform:translateY(-3px);}
-    .insta-btn:hover{border-color:#fdba74;transform:translateY(-3px);}
-    footer{
-      background:#082f49;
-      color:#bae6fd;
-      text-align:center;
-      padding:30px 15px;
-      border-top:4px solid var(--accent);
-    }
-    footer h2{color:white;margin:0}
-    footer p{margin:7px}
-    footer a{color:#fdba74;text-decoration:none;font-weight:bold;}
-    footer a:hover{color:#ffffff;}
-    .reveal{animation:fadeUp .8s ease both;}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-    @media(max-width:600px){
-      .center-watermark,.center-watermark-text{
-        width:min(74vw,240px);
-        height:min(74vw,240px);
-        opacity:0.18;
-      }
-      header{justify-content:center;text-align:center}
-      .brand{justify-content:center}
-      .brand h1{font-size:26px}
-      nav{gap:15px;padding:13px 8px}
-      nav a{font-size:12px}
-      .hero{min-height:390px;padding:55px 20px}
-      .hero p{font-size:15px}
-      .container{padding:45px 16px}
-      .section-title h2{font-size:26px}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0369a1">
+<link rel="icon" type="image/png" href="assets/sarina-logo.png?v=3">
+<title>Sarina Stores | Smart Fish Farming</title>
+
+<style>
+:root{
+  --blue:#0369a1;
+  --dark:#0c4a6e;
+  --accent:#ea580c;
+  --accent-hover:#c2410c;
+  --accent-light:#ffedd5;
+  --light:#e0f2fe;
+  --white:#ffffff;
+  --text:#0f172a;
+  --shadow:0 10px 35px rgba(3,105,161,.12);
+}
+
+*{box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:#f4f9fd;
+  color:var(--text);
+  line-height:1.7;
+  position:relative;
+}
+
+.center-watermark{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:min(62vw,340px);
+  height:min(62vw,340px);
+  border-radius:50%;
+  object-fit:cover;
+  overflow:hidden;
+  opacity:0.24;
+  pointer-events:none;
+  z-index:50;
+  filter:grayscale(8%) contrast(118%) saturate(115%);
+  user-select:none;
+}
+
+.center-watermark-text{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:min(62vw,340px);
+  height:min(62vw,340px);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:24px;
+  font-size:clamp(22px,4.2vw,42px);
+  font-weight:800;
+  letter-spacing:1px;
+  color:rgba(3,105,161,0.26);
+  border:3px dashed rgba(3,105,161,0.24);
+  pointer-events:none;
+  z-index:50;
+  user-select:none;
+}
+
+header,nav,main,footer{
+  position:relative;
+  z-index:1;
+}
+
+header{
+  background:linear-gradient(135deg,#082f49,#0369a1,#0ea5e9);
+  color:white;
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  border-bottom:4px solid var(--accent);
+}
+
+.brand{display:flex;align-items:center;gap:12px;}
+
+.brand-logo{
+  width:54px;
+  height:54px;
+  border-radius:12px;
+  object-fit:cover;
+  background:#ffffff;
+  padding:4px;
+  border:2px solid #fed7aa;
+}
+
+.brand h1{font-size:30px;margin:0;letter-spacing:.5px;}
+.brand p{margin:0;color:#e0f2fe}
+
+.lang{
+  padding:10px 15px;
+  border:1px solid #ffffff55;
+  border-radius:10px;
+  background:#ffffff18;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.lang option{color:#0f172a}
+
+nav{
+  background:#ffffff;
+  padding:14px 5%;
+  display:flex;
+  justify-content:center;
+  gap:32px;
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 4px 15px rgba(8,47,73,.08);
+}
+
+nav a{
+  color:#0c4a6e;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:14px;
+  transition:.3s;
+}
+
+nav a:hover{color:var(--accent)}
+
+.hero{
+  min-height:460px;
+  padding:80px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(135deg,rgba(8,47,73,.92),rgba(3,105,161,.78)),url("https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=1600");
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+.hero-content{max-width:760px}
+.hero h2{font-size:clamp(32px,5vw,55px);line-height:1.25;margin:0 0 20px;}
+.hero p{font-size:18px;color:#e0f2fe;margin-bottom:30px;}
+
+.hero-btn{
+  display:inline-block;
+  padding:13px 28px;
+  border-radius:30px;
+  background:var(--accent);
+  color:#ffffff;
+  font-weight:bold;
+  text-decoration:none;
+  transition:.3s;
+  box-shadow:0 8px 20px rgba(234,88,12,.35);
+}
+
+.hero-btn:hover{background:var(--accent-hover);transform:translateY(-4px);}
+
+.container{max-width:1150px;margin:auto;padding:65px 20px;}
+.section-title{text-align:center;margin-bottom:35px;}
+.section-title h2{font-size:32px;color:#0c4a6e;margin:0;}
+.section-title p{color:#475569}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-bottom:55px;
+}
+
+.feature{
+  background:white;
+  border-radius:18px;
+  padding:27px;
+  box-shadow:var(--shadow);
+  text-align:center;
+  transition:.3s;
+  border-bottom:4px solid var(--accent);
+}
+
+.feature:hover{transform:translateY(-7px);}
+.feature-icon{font-size:38px}
+.feature h3{color:var(--blue);margin:10px 0}
+
+.guide-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+  gap:22px;
+}
+
+.card{
+  background:white;
+  padding:27px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+
+.card:hover{transform:translateY(-5px)}
+
+.card-number{
+  width:45px;
+  height:45px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:var(--accent-light);
+  color:var(--accent);
+  font-size:20px;
+  font-weight:bold;
+}
+
+.card h3{color:var(--blue);margin-bottom:10px}
+
+.tip{
+  background:linear-gradient(120deg,#fff7ed,#f0f9ff);
+  padding:28px;
+  border-left:5px solid var(--accent);
+  border-radius:14px;
+  margin-top:30px;
+}
+
+.tip h3{color:var(--accent-hover);margin-top:0;}
+
+.companies-section{background:#e8f4fc;padding:65px 20px;}
+
+.companies{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:20px;
+}
+
+.company{
+  background:white;
+  border-radius:18px;
+  padding:28px 15px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  transition:.3s;
+  border-bottom:3px solid transparent;
+}
+
+.company:hover{transform:translateY(-6px);border-bottom-color:var(--accent);}
+.company img{width:100%;height:100px;object-fit:contain;margin-bottom:15px;}
+
+.logo-fallback{
+  width:95px;
+  height:95px;
+  border-radius:20px;
+  margin:0 auto 15px;
+  background:linear-gradient(135deg,#0369a1,#f97316);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  font-weight:bold;
+}
+
+.company h3{color:#0c4a6e;font-size:18px;margin:5px 0;}
+
+.branches-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;
+  margin-bottom:32px;
+}
+
+.branch-card{
+  background:white;
+  border-radius:20px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  border-top:4px solid var(--accent);
+}
+
+.branch-card h3{margin:0 0 8px;color:#0c4a6e;font-size:22px;}
+.branch-card p{margin:6px 0;color:#334155;}
+
+.branch-hours{
+  background:#fff7ed;
+  border-left:3px solid var(--accent);
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:14px;
+  margin:10px 0 14px;
+  color:#7c2d12;
+}
+
+.map-frame{
+  width:100%;
+  height:250px;
+  border:0;
+  border-radius:14px;
+  background:#e0f2fe;
+}
+
+.contact-box{
+  max-width:720px;
+  margin:auto;
+  background:linear-gradient(135deg,#0c4a6e,#0369a1);
+  color:white;
+  padding:40px 25px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  border-bottom:5px solid var(--accent);
+}
+
+.contact-box h2{font-size:30px;margin-top:0;}
+.contact-box p{font-size:17px}
+
+.btn-group{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:16px;
+}
+
+.call-btn,.wa-btn,.insta-btn{
+  display:inline-block;
+  padding:13px 26px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.call-btn{
+  background:var(--accent);
+  color:#ffffff;
+  box-shadow:0 6px 18px rgba(234,88,12,.35);
+}
+
+.wa-btn{
+  background:#16a34a;
+  color:#ffffff;
+  box-shadow:0 6px 18px rgba(22,163,74,.35);
+}
+
+.insta-btn{background:#082f49;color:white;border:1px solid #ffffff55;}
+
+.call-btn:hover{background:var(--accent-hover);transform:translateY(-3px);}
+.wa-btn:hover{background:#15803d;transform:translateY(-3px);}
+.insta-btn:hover{border-color:#fdba74;transform:translateY(-3px);}
+
+footer{
+  background:#082f49;
+  color:#bae6fd;
+  text-align:center;
+  padding:30px 15px;
+  border-top:4px solid var(--accent);
+}
+
+footer h2{color:white;margin:0}
+footer p{margin:7px}
+footer a{color:#fdba74;text-decoration:none;font-weight:bold;}
+footer a:hover{color:#ffffff;}
+
+.reveal{animation:fadeUp .8s ease both;}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ==================================
+   SARINA STORES HAL KHATA NOTICE
+================================== */
+
+#halKhataPopup{
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(20,0,0,.82);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+}
+
+.hal-card{
+  position:relative;
+  width:100%;
+  max-width:390px;
+  max-height:90vh;
+  overflow-y:auto;
+  text-align:center;
+  padding:30px 22px;
+  border:5px double #f5cf70;
+  border-radius:20px;
+  color:#fff4d6;
+  background:
+    radial-gradient(circle at top,#9e2720 0%,transparent 55%),
+    linear-gradient(145deg,#650000,#bd1717,#790000);
+  box-shadow:
+    0 0 20px rgba(255,190,50,.35),
+    0 15px 50px rgba(0,0,0,.5);
+  animation:halEntry .7s ease;
+}
+
+@keyframes halEntry{
+  from{
+    opacity:0;
+    transform:scale(.75) translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:scale(1) translateY(0);
+  }
+}
+
+.hal-close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:35px;
+  height:35px;
+  border:1px solid #ffe08a;
+  border-radius:50%;
+  background:#590000;
+  color:#fff;
+  font-size:25px;
+  line-height:1;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.hal-close:hover{
+  background:#ffdf83;
+  color:#790000;
+  transform:rotate(90deg);
+}
+
+.hal-decoration{
+  color:#ffdf83;
+  font-size:20px;
+  letter-spacing:5px;
+  margin-bottom:12px;
+}
+
+.hal-lamp{
+  font-size:35px;
+  margin-bottom:5px;
+}
+
+.hal-top{
+  color:#ffe8a9;
+  font-size:16px;
+  letter-spacing:2px;
+}
+
+.hal-title{
+  font-size:clamp(32px,8vw,42px);
+  color:#ffe08a;
+  margin:10px 0;
+  font-weight:900;
+  text-shadow:2px 3px 6px #300000;
+}
+
+.hal-subtitle{
+  font-size:14px;
+  letter-spacing:1px;
+  color:#ffe8b1;
+}
+
+.hal-divider{
+  color:#ffd76b;
+  font-size:23px;
+  margin:15px 0;
+}
+
+.hal-store{
+  color:#ffe08a;
+  font-size:30px;
+  font-weight:900;
+  text-shadow:1px 2px 4px #400000;
+}
+
+.hal-owner{
+  color:#fff0c1;
+  font-size:16px;
+  margin:5px 0 15px;
+}
+
+.hal-address{
+  font-size:15px;
+  line-height:1.9;
+  color:#fff8e5;
+}
+
+.hal-date{
+  background:linear-gradient(135deg,#fff0bd,#ffdf83);
+  color:#850000;
+  border:2px solid #fff6d5;
+  border-radius:13px;
+  padding:14px 8px;
+  margin-top:20px;
+  font-size:17px;
+  font-weight:900;
+  line-height:1.9;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.hal-invite{
+  margin-top:18px;
+  color:#ffe9b6;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.hal-footer{
+  color:#ffdf83;
+  font-size:13px;
+  margin-top:12px;
+  letter-spacing:1px;
+}
+
+@media(max-width:600px){
+  .center-watermark,.center-watermark-text{
+    width:min(74vw,240px);
+    height:min(74vw,240px);
+    opacity:0.18;
+  }
+
+  header{justify-content:center;text-align:center}
+  .brand{justify-content:center}
+  .brand h1{font-size:26px}
+  nav{gap:15px;padding:13px 8px}
+  nav a{font-size:12px}
+  .hero{min-height:390px;padding:55px 20px}
+  .hero p{font-size:15px}
+  .container{padding:45px 16px}
+  .section-title h2{font-size:26px}
+
+  .hal-card{
+    padding:27px 17px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <img src="assets/sarina-watermark.png?v=3" alt="" aria-hidden="true" class="center-watermark"
-       onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'center-watermark-text',textContent:'Sarina Stores'}));">
 
-  <header>
-    <div class="brand">
-      <img src="assets/sarina-logo.png?v=3" alt="Sarina Stores Logo" class="brand-logo" onerror="this.style.display='none'">
-      <div>
-        <h1>Sarina Stores</h1>
-        <p data-bn="মাছ চাষের সঠিক পরামর্শ ও তথ্য" data-en="Smart Fish Farming Guidance & Info" data-hi="मछली पालन की सही सलाह व जानकारी">মাছ চাষের সঠিক পরামর্শ ও তথ্য</p>
-      </div>
+<img src="assets/sarina-watermark.png?v=3"
+     alt="" aria-hidden="true"
+     class="center-watermark"
+     onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'center-watermark-text',textContent:'Sarina Stores'}));">
+
+<!-- HAL KHATA NOTICE POPUP -->
+<div id="halKhataPopup" role="dialog" aria-modal="true" aria-labelledby="halTitle">
+
+  <div class="hal-card">
+
+    <button class="hal-close"
+      onclick="closeHalKhata()"
+      aria-label="Close Notice">×</button>
+
+    <div class="hal-decoration">✦ ❋ ✦ ❋ ✦</div>
+
+    <div class="hal-lamp">🪔</div>
+
+    <div class="hal-top">সাদর আমন্ত্রণ</div>
+
+    <h2 class="hal-title" id="halTitle">
+      শুভ হালখাতা
+    </h2>
+
+    <div class="hal-subtitle">
+      ✨ নতুন বছরের নতুন পথচলা ✨
     </div>
-    <select class="lang" id="language" onchange="changeLanguage()">
-      <option value="bn">বাংলা</option>
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-    </select>
-  </header>
 
-  <nav>
-    <a href="#home" data-bn="হোম" data-en="Home" data-hi="होम">হোম</a>
-    <a href="#guide" data-bn="মাছ চাষ" data-en="Fish Farming" data-hi="मछली पालन">মাছ চাষ</a>
-    <a href="#companies" data-bn="কোম্পানি" data-en="Companies" data-hi="कंपनियां">কোম্পানি</a>
-    <a href="#contact" data-bn="যোগাযোগ" data-en="Contact" data-hi="संपर्क">যোগাযোগ</a>
-    <a href="https://www.instagram.com/sarina_stores?gwpx=MXEyMWF1emt6YWFkaA==" target="_blank" rel="noopener noreferrer">Instagram</a>
-  </nav>
+    <div class="hal-divider">❖ ❖ ❖</div>
 
-  <section class="hero" id="home">
-    <div class="hero-content reveal">
-      <h2 data-bn="আধুনিক মাছ চাষে এগিয়ে চলুন" data-en="Grow Better With Modern Fish Farming" data-hi="आधुनिक मछली पालन के साथ आगे बढ़ें">আধুনিক মাছ চাষে এগিয়ে চলুন</h2>
-      <p data-bn="সঠিক পরিকল্পনা, উন্নত পরিচর্যা এবং আধুনিক প্রযুক্তির মাধ্যমে মাছ চাষকে আরও উন্নত করুন।" data-en="Improve fish farming through proper planning, better care and modern techniques." data-hi="सही योजना, बेहतर देखभाल और आधुनिक तकनीकों से मछली पालन को बेहतर बनाएं।">সঠিক পরিকল্পনা, উন্নত পরিচর্যা এবং আধুনিক প্রযুক্তির মাধ্যমে মাছ চাষকে আরও উন্নত করুন।</p>
-      <a href="#guide" class="hero-btn" data-bn="গাইড দেখুন →" data-en="Explore Guide →" data-hi="गाइड देखें →">গাইড দেখুন →</a>
+    <div class="hal-store">
+      Sarina Stores
     </div>
-  </section>
 
-  <main>
-    <section class="container">
-      <div class="section-title">
-        <h2 data-bn="Sarina Stores-এ স্বাগতম" data-en="Welcome to Sarina Stores" data-hi="Sarina Stores में आपका स्वागत है">Sarina Stores-এ স্বাগতম</h2>
-        <p data-bn="মাছ চাষের জন্য প্রয়োজনীয় তথ্য ও পরামর্শ" data-en="Useful information and advice for fish farming" data-hi="मछली पालन के लिए उपयोगी जानकारी और सलाह">মাছ চাষের জন্য প্রয়োজনীয় তথ্য ও পরামর্শ</p>
-      </div>
-      <div class="features">
-        <div class="feature reveal">
-          <div class="feature-icon">🐟</div>
-          <h3 data-bn="মাছ চাষ" data-en="Fish Farming" data-hi="मछली पालन">মাছ চাষ</h3>
-          <p data-bn="মাছ চাষের প্রাথমিক ও আধুনিক পদ্ধতি জানুন।" data-en="Learn basic and modern fish farming methods." data-hi="मछली पालन की बुनियादी और आधुनिक विधियां जानें।">মাছ চাষের প্রাথমিক ও আধুনিক পদ্ধতি জানুন।</p>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-icon">🌱</div>
-          <h3 data-bn="পুকুর পরিচর্যা" data-en="Pond Care" data-hi="तालाब की देखभाल">পুকুর পরিচর্যা</h3>
-          <p data-bn="পুকুরের পরিবেশ ও জলের মান বজায় রাখুন।" data-en="Maintain pond environment and water quality." data-hi="तालाब का वातावरण और पानी की गुणवत्ता बनाए रखें।">পুকুরের পরিবেশ ও জলের মান বজায় রাখুন।</p>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-icon">📈</div>
-          <h3 data-bn="উন্নত উৎপাদন" data-en="Better Production" data-hi="बेहतर उत्पादन">উন্নত উৎপাদন</h3>
-          <p data-bn="সঠিক ব্যবস্থাপনার মাধ্যমে উৎপাদন উন্নত করুন।" data-en="Improve production with proper management." data-hi="उचित प्रबंधन से उत्पादन बेहतर बनाएं।">সঠিক ব্যবস্থাপনার মাধ্যমে উৎপাদন উন্নত করুন।</p>
-        </div>
-      </div>
-    </section>
+    <div class="hal-owner">
+      পরিচালক: Akher Ali
+    </div>
 
-    <section class="container" id="guide">
-      <div class="section-title">
-        <h2 data-bn="মাছ চাষের সম্পূর্ণ গাইড" data-en="Fish Farming Guide" data-hi="मछली पालन गाइड">মাছ চাষের সম্পূর্ণ গাইড</h2>
-        <p data-bn="ধাপে ধাপে মাছ চাষের গুরুত্বপূর্ণ বিষয়গুলি জানুন।" data-en="Learn the important steps of fish farming." data-hi="मछली पालन के महत्वपूर्ण चरण जानें।">ধাপে ধাপে মাছ চাষের গুরুত্বপূর্ণ বিষয়গুলি জানুন।</p>
-      </div>
-      <div class="guide-grid">
-        <div class="card reveal">
-          <div class="card-number">01</div>
-          <h3 data-bn="পুকুর প্রস্তুতি" data-en="Pond Preparation" data-hi="तालाब की तैयारी">পুকুর প্রস্তুতি</h3>
-          <p data-bn="মাছ ছাড়ার আগে পুকুর পরিষ্কার করুন। জলের গুণমান, গভীরতা ও পাড় পরীক্ষা করুন। প্রয়োজন অনুযায়ী বিশেষজ্ঞের পরামর্শ নিন।" data-en="Clean the pond before stocking fish. Check water quality, depth and pond banks. Consult an expert when needed." data-hi="मछली डालने से पहले तालाब साफ करें। पानी, गहराई और किनारों की जांच करें। जरूरत पड़ने पर विशेषज्ञ से सलाह लें।">মাছ ছাড়ার আগে পুকুর পরিষ্কার করুন। জলের গুণমান, গভীরতা ও পাড় পরীক্ষা করুন। প্রয়োজন অনুযায়ী বিশেষজ্ঞের পরামর্শ নিন।</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-number">02</div>
-          <h3 data-bn="ভালো পোনা নির্বাচন" data-en="Select Healthy Fingerlings" data-hi="स्वस्थ मछली के बच्चे चुनें">ভালো পোনা নির্বাচন</h3>
-          <p data-bn="বিশ্বস্ত হ্যাচারি থেকে সুস্থ ও সক্রিয় পোনা নির্বাচন করুন। পোনার আকার ও গুণমান পরীক্ষা করুন।" data-en="Choose healthy and active fingerlings from a trusted hatchery. Check their size and quality." data-hi="विश्वसनीय हैचरी से स्वस्थ और सक्रिय मछली के बच्चे चुनें। उनका आकार और गुणवत्ता जांचें।">বিশ্বস্ত হ্যাচারি থেকে সুস্থ ও সক্রিয় পোনা নির্বাচন করুন। পোনার আকার ও গুণমান পরীক্ষা করুন।</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-number">03</div>
-          <h3 data-bn="মাছের খাবার" data-en="Fish Feed" data-hi="मछली का चारा">মাছের খাবার</h3>
-          <p data-bn="মাছের প্রজাতি, বয়স ও ওজন অনুযায়ী খাবার দিন। অতিরিক্ত খাবার দেওয়া থেকে বিরত থাকুন।" data-en="Feed according to fish species, age and weight. Avoid overfeeding." data-hi="मछली की प्रजाति, उम्र और वजन के अनुसार चारा दें। जरूरत से ज्यादा चारा न डालें।">মাছের প্রজাতি, বয়স ও ওজন অনুযায়ী খাবার দিন। অতিরিক্ত খাবার দেওয়া থেকে বিরত থাকুন।</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-number">04</div>
-          <h3 data-bn="রোগ প্রতিরোধ ও যত্ন" data-en="Fish Health & Care" data-hi="मछली का स्वास्थ्य और देखभाल">রোগ প্রতিরোধ ও যত্ন</h3>
-          <p data-bn="প্রতিদিন মাছের আচরণ ও জলের অবস্থা পর্যবেক্ষণ করুন। মাছ অসুস্থ হলে মৎস্য বিশেষজ্ঞের পরামর্শ নিন।" data-en="Monitor fish behavior and water conditions daily. Consult a fisheries expert if fish become sick." data-hi="मछलियों के व्यवहार और पानी की स्थिति पर रोज ध्यान दें। मछली बीमार हो तो विशेषज्ञ से सलाह लें।">প্রতিদিন মাছের আচরণ ও জলের অবস্থা পর্যবেক্ষণ করুন। মাছ অসুস্থ হলে মৎস্য বিশেষজ্ঞের পরামর্শ নিন।</p>
-        </div>
-      </div>
-      <div class="tip">
-        <h3 data-bn="💡 গুরুত্বপূর্ণ পরামর্শ" data-en="💡 Important Advice" data-hi="💡 महत्वपूर्ण सलाह">💡 গুরুত্বপূর্ণ পরামর্শ</h3>
-        <p data-bn="মাছ চাষে নিয়মিত জলের মান পরীক্ষা করা, সঠিক খাবার দেওয়া এবং বিশেষজ্ঞের পরামর্শ মেনে চলা অত্যন্ত গুরুত্বপূর্ণ।" data-en="Regular water quality testing, proper feeding and expert advice are important for successful fish farming." data-hi="सफल मछली पालन के लिए पानी की गुणवत्ता की नियमित जांच, सही चारा और विशेषज्ञ की सलाह जरूरी है।">মাছ চাষে নিয়মিত জলের মান পরীক্ষা করা, সঠিক খাবার দেওয়া এবং বিশেষজ্ঞের পরামর্শ মেনে চলা অত্যন্ত গুরুত্বপূর্ণ।</p>
-      </div>
-    </section>
+    <div class="hal-address">
+      📍 Madanpur,<br>
+      Near Madanpur Play Ground,<br>
+      KOL - 700128
+    </div>
 
-    <section class="companies-section" id="companies">
-      <div class="section-title">
-        <h2 data-bn="আমাদের কোম্পানি" data-en="Our Companies" data-hi="हमारी कंपनियां">আমাদের কোম্পানি</h2>
-        <p data-bn="আমাদের তালিকাভুক্ত কোম্পানিগুলির পরিচিতি" data-en="Discover the companies listed with us" data-hi="हमारे साथ सूचीबद्ध कंपनियों को जानें">আমাদের তালিকাভুক্ত কোম্পানিগুলির পরিচিতি</p>
+    <div class="hal-divider">🌺 ❖ 🌺</div>
+
+    <div class="hal-date">
+      📅 ২৯শে ডিসেম্বর, ২০২৬<br>
+      মঙ্গলবার<br>
+      ১৩ই পৌষ, ১৪৩৩ বঙ্গাব্দ
+    </div>
+
+    <div class="hal-invite">
+      আপনাদের সকলকে জানাই<br>
+      আন্তরিক আমন্ত্রণ ও শুভেচ্ছা।<br>
+      <strong>আপনাদের উপস্থিতি একান্ত কাম্য।</strong>
+    </div>
+
+    <div class="hal-divider">✦ ❋ ✦ ❋ ✦</div>
+
+    <div class="hal-footer">
+      SARINA STORES • MADANPUR
+    </div>
+
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <img src="assets/sarina-logo.png?v=3"
+         alt="Sarina Stores Logo"
+         class="brand-logo"
+         onerror="this.style.display='none'">
+    <div>
+      <h1>Sarina Stores</h1>
+      <p data-bn="মাছ চাষের সঠিক পরামর্শ ও তথ্য"
+         data-en="Smart Fish Farming Guidance & Info"
+         data-hi="मछली पालन की सही सलाह व जानकारी">
+        মাছ চাষের সঠিক পরামর্শ ও তথ্য
+      </p>
+    </div>
+  </div>
+
+  <select class="lang" id="language" onchange="changeLanguage()">
+    <option value="bn">বাংলা</option>
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</header>
+
+<nav>
+  <a href="#home" data-bn="হোম" data-en="Home" data-hi="होम">হোম</a>
+  <a href="#guide" data-bn="মাছ চাষ" data-en="Fish Farming" data-hi="मछली पालन">মাছ চাষ</a>
+  <a href="#companies" data-bn="কোম্পানি" data-en="Companies" data-hi="कंपनियां">কোম্পানি</a>
+  <a href="#contact" data-bn="যোগাযোগ" data-en="Contact" data-hi="संपर्क">যোগাযোগ</a>
+  <a href="https://www.instagram.com/sarina_stores?gwpx=MXEyMWF1emt6YWFkaA=="
+     target="_blank" rel="noopener noreferrer">Instagram</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <h2 data-bn="আধুনিক মাছ চাষে এগিয়ে চলুন"
+        data-en="Grow Better With Modern Fish Farming"
+        data-hi="आधुनिक मछली पालन के साथ आगे बढ़ें">
+      আধুনিক মাছ চাষে এগিয়ে চলুন
+    </h2>
+
+    <p data-bn="সঠিক পরিকল্পনা, উন্নত পরিচর্যা এবং আধুনিক প্রযুক্তির মাধ্যমে মাছ চাষকে আরও উন্নত করুন।"
+       data-en="Improve fish farming through proper planning, better care and modern techniques."
+       data-hi="सही योजना, बेहतर देखभाल और आधुनिक तकनीकों से मछली पालन को बेहतर बनाएं।">
+      সঠিক পরিকল্পনা, উন্নত পরিচর্যা এবং আধুনিক প্রযুক্তির মাধ্যমে মাছ চাষকে আরও উন্নত করুন।
+    </p>
+
+    <a href="#guide" class="hero-btn"
+       data-bn="গাইড দেখুন →"
+       data-en="Explore Guide →"
+       data-hi="गाइड देखें →">গাইড দেখুন →</a>
+  </div>
+</section>
+
+<main>
+
+<section class="container">
+  <div class="section-title">
+    <h2 data-bn="Sarina Stores-এ স্বাগতম"
+        data-en="Welcome to Sarina Stores"
+        data-hi="Sarina Stores में आपका स्वागत है">
+      Sarina Stores-এ স্বাগতম
+    </h2>
+    <p data-bn="মাছ চাষের জন্য প্রয়োজনীয় তথ্য ও পরামর্শ"
+       data-en="Useful information and advice for fish farming"
+       data-hi="मछली पालन के लिए उपयोगी जानकारी और सलाह">
+      মাছ চাষের জন্য প্রয়োজনীয় তথ্য ও পরামর্শ
+    </p>
+  </div>
+
+  <div class="features">
+
+    <div class="feature reveal">
+      <div class="feature-icon">🐟</div>
+      <h3 data-bn="মাছ চাষ" data-en="Fish Farming" data-hi="मछली पालन">মাছ চাষ</h3>
+      <p data-bn="মাছ চাষের প্রাথমিক ও আধুনিক পদ্ধতি জানুন।"
+         data-en="Learn basic and modern fish farming methods."
+         data-hi="मछली पालन की बुनियादी और आधुनिक विधियां जानें।">
+        মাছ চাষের প্রাথমিক ও আধুনিক পদ্ধতি জানুন।
+      </p>
+    </div>
+
+    <div class="feature reveal">
+      <div class="feature-icon">🌱</div>
+      <h3 data-bn="পুকুর পরিচর্যা" data-en="Pond Care" data-hi="तालाब की देखभाल">পুকুর পরিচর্যা</h3>
+      <p data-bn="পুকুরের পরিবেশ ও জলের মান বজায় রাখুন।"
+         data-en="Maintain pond environment and water quality."
+         data-hi="तालाब का वातावरण और पानी की गुणवत्ता बनाए रखें।">
+        পুকুরের পরিবেশ ও জলের মান বজায় রাখুন।
+      </p>
+    </div>
+
+    <div class="feature reveal">
+      <div class="feature-icon">📈</div>
+      <h3 data-bn="উন্নত উৎপাদন" data-en="Better Production" data-hi="बेहतर उत्पादन">উন্নত উৎপাদন</h3>
+      <p data-bn="সঠিক ব্যবস্থাপনার মাধ্যমে উৎপাদন উন্নত করুন।"
+         data-en="Improve production with proper management."
+         data-hi="उचित प्रबंधन से उत्पादन बेहतर बनाएं।">
+        সঠিক ব্যবস্থাপনার মাধ্যমে উৎপাদন উন্নত করুন।
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="guide">
+  <div class="section-title">
+    <h2 data-bn="মাছ চাষের সম্পূর্ণ গাইড"
+        data-en="Fish Farming Guide"
+        data-hi="मछली पालन गाइड">
+      মাছ চাষের সম্পূর্ণ গাইড
+    </h2>
+    <p data-bn="ধাপে ধাপে মাছ চাষের গুরুত্বপূর্ণ বিষয়গুলি জানুন।"
+       data-en="Learn the important steps of fish farming."
+       data-hi="मछली पालन के महत्वपूर्ण चरण जानें।">
+      ধাপে ধাপে মাছ চাষের গুরুত্বপূর্ণ বিষয়গুলি জানুন।
+    </p>
+  </div>
+
+  <div class="guide-grid">
+
+    <div class="card reveal">
+      <div class="card-number">01</div>
+      <h3 data-bn="পুকুর প্রস্তুতি" data-en="Pond Preparation" data-hi="तालाब की तैयारी">পুকুর প্রস্তুতি</h3>
+      <p data-bn="মাছ ছাড়ার আগে পুকুর পরিষ্কার করুন। জলের গুণমান, গভীরতা ও পাড় পরীক্ষা করুন। প্রয়োজন অনুযায়ী বিশেষজ্ঞের পরামর্শ নিন।"
+         data-en="Clean the pond before stocking fish. Check water quality, depth and pond banks. Consult an expert when needed."
+         data-hi="मछली डालने से पहले तालाब साफ करें। पानी, गहराई और किनारों की जांच करें। जरूरत पड़ने पर विशेषज्ञ से सलाह लें।">
+        মাছ ছাড়ার আগে পুকুর পরিষ্কার করুন। জলের গুণমান, গভীরতা ও পাড় পরীক্ষা করুন। প্রয়োজন অনুযায়ী বিশেষজ্ঞের পরামর্শ নিন।
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-number">02</div>
+      <h3 data-bn="ভালো পোনা নির্বাচন" data-en="Select Healthy Fingerlings" data-hi="स्वस्थ मछली के बच्चे चुनें">ভালো পোনা নির্বাচন</h3>
+      <p data-bn="বিশ্বস্ত হ্যাচারি থেকে সুস্থ ও সক্রিয় পোনা নির্বাচন করুন। পোনার আকার ও গুণমান পরীক্ষা করুন।"
+         data-en="Choose healthy and active fingerlings from a trusted hatchery. Check their size and quality."
+         data-hi="विश्वसनीय हैचरी से स्वस्थ और सक्रिय मछली के बच्चे चुनें। उनका आकार और गुणवत्ता जांचें।">
+        বিশ্বস্ত হ্যাচারি থেকে সুস্থ ও সক্রিয় পোনা নির্বাচন করুন। পোনার আকার ও গুণমান পরীক্ষা করুন।
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-number">03</div>
+      <h3 data-bn="মাছের খাবার" data-en="Fish Feed" data-hi="मछली का चारा">মাছের খাবার</h3>
+      <p data-bn="মাছের প্রজাতি, বয়স ও ওজন অনুযায়ী খাবার দিন। অতিরিক্ত খাবার দেওয়া থেকে বিরত থাকুন।"
+         data-en="Feed according to fish species, age and weight. Avoid overfeeding."
+         data-hi="मछली की प्रजाति, उम्र और वजन के अनुसार चारा दें। जरूरत से ज्यादा चारा न डालें।">
+        মাছের প্রজাতি, বয়স ও ওজন অনুযায়ী খাবার দিন। অতিরিক্ত খাবার দেওয়া থেকে বিরত থাকুন।
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-number">04</div>
+      <h3 data-bn="রোগ প্রতিরোধ ও যত্ন" data-en="Fish Health & Care" data-hi="मछली का स्वास्थ्य और देखभाल">রোগ প্রতিরোধ ও যত্ন</h3>
+      <p data-bn="প্রতিদিন মাছের আচরণ ও জলের অবস্থা পর্যবেক্ষণ করুন। মাছ অসুস্থ হলে মৎস্য বিশেষজ্ঞের পরামর্শ নিন।"
+         data-en="Monitor fish behavior and water conditions daily. Consult a fisheries expert if fish become sick."
+         data-hi="मछलियों के व्यवहार और पानी की स्थिति पर रोज ध्यान दें। मछली बीमार हो तो विशेषज्ञ से सलाह लें।">
+        প্রতিদিন মাছের আচরণ ও জলের অবস্থা পর্যবেক্ষণ করুন। মাছ অসুস্থ হলে মৎস্য বিশেষজ্ঞের পরামর্শ নিন।
+      </p>
+    </div>
+
+  </div>
+
+  <div class="tip">
+    <h3 data-bn="💡 গুরুত্বপূর্ণ পরামর্শ"
+        data-en="💡 Important Advice"
+        data-hi="💡 महत्वपूर्ण सलाह">
+      💡 গুরুত্বপূর্ণ পরামর্শ
+    </h3>
+    <p data-bn="মাছ চাষে নিয়মিত জলের মান পরীক্ষা করা, সঠিক খাবার দেওয়া এবং বিশেষজ্ঞের পরামর্শ মেনে চলা অত্যন্ত গুরুত্বপূর্ণ।"
+       data-en="Regular water quality testing, proper feeding and expert advice are important for successful fish farming."
+       data-hi="सफल मछली पालन के लिए पानी की गुणवत्ता की नियमित जांच, सही चारा और विशेषज्ञ की सलाह जरूरी है।">
+      মাছ চাষে নিয়মিত জলের মান পরীক্ষা করা, সঠিক খাবার দেওয়া এবং বিশেষজ্ঞের পরামর্শ মেনে চলা অত্যন্ত গুরুত্বপূর্ণ।
+    </p>
+  </div>
+</section>
+
+<section class="companies-section" id="companies">
+  <div class="section-title">
+    <h2 data-bn="আমাদের কোম্পানি" data-en="Our Companies" data-hi="हमारी कंपनियां">আমাদের কোম্পানি</h2>
+    <p data-bn="আমাদের তালিকাভুক্ত কোম্পানিগুলির পরিচিতি"
+       data-en="Discover the companies listed with us"
+       data-hi="हमारे साथ सूचीबद्ध कंपनियों को जानें">
+      আমাদের তালিকাভুক্ত কোম্পানিগুলির পরিচিতি
+    </p>
+  </div>
+
+  <div class="companies">
+
+    <div class="company">
+      <img src="assets/provet.png" alt="Provet Pharma Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="logo-fallback" style="display:none;background:#2f2d7e">PP</div>
+      <h3>Provet Pharma</h3>
+    </div>
+
+    <div class="company">
+      <img src="assets/biomed.png" alt="Biomed Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="logo-fallback" style="display:none;background:#0e8a46">BM</div>
+      <h3>Biomed</h3>
+    </div>
+
+    <div class="company">
+      <img src="assets/himalaya.png" alt="Himalaya Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="logo-fallback" style="display:none;background:#0b6e68">H</div>
+      <h3>Himalaya</h3>
+    </div>
+
+    <div class="company">
+      <img src="assets/blueway.png" alt="Blueway Biotech Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="logo-fallback" style="display:none;background:#1b3b72">BB</div>
+      <h3>Blueway Biotech</h3>
+    </div>
+
+    <div class="company">
+      <img src="assets/vetoquinol.png" alt="Vetoquinol Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="logo-fallback" style="display:none;background:#4c8c2b">V</div>
+      <h3>Vetoquinol</h3>
+    </div>
+
+    <div class="company">
+      <img src="assets/carecame.png" alt="Care Came Remedies Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="logo-fallback" style="display:none;background:#d93829">CC</div>
+      <h3>Care Came Remedies</h3>
+    </div>
+
+    <div class="company">
+      <img src="assets/hitech.png" alt="Hi-Tech Pharma Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="logo-fallback" style="display:none;background:#26377a">HT</div>
+      <h3>Hi-Tech Pharma</h3>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="contact">
+
+  <div class="section-title">
+    <h2 data-bn="আমাদের শাখাসমূহ ও লোকেশন"
+        data-en="Our Branches & Locations"
+        data-hi="हमारी शाखाएं और लोकेशन">
+      আমাদের শাখাসমূহ ও লোকেশন
+    </h2>
+    <p data-bn="মদনপুর ও খরিবাড়ি শাখার তথ্য"
+       data-en="Madanpur and Kharibari branch details"
+       data-hi="मदनपुर और खड़ीबाड़ी शाखा का विवरण">
+      মদনপুর ও খরিবাড়ি শাখার তথ্য
+    </p>
+  </div>
+
+  <div class="branches-grid">
+
+    <div class="branch-card">
+      <h3 data-bn="📍 মদনপুর শাখা" data-en="📍 Madanpur Branch" data-hi="📍 मदनपुर शाखा">📍 মদনপুর শাখা</h3>
+      <p>Krishnapur Madanpur, West Bengal 700128</p>
+
+      <div class="branch-hours"
+           data-bn="🕒 শনি–বৃহঃ: সকাল ৭:৩০ – দুপুর ১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০ | শুক্র: সকাল ৭:৩০ – ১১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০"
+           data-en="🕒 Sat–Thu: 7:30 AM – 1:00 PM & 4:30 PM – 9:00 PM | Fri: 7:30 AM – 11:00 AM & 4:30 PM – 9:00 PM"
+           data-hi="🕒 शनि–गुरु: सुबह 7:30 – दोपहर 1:00 और शाम 4:30 – रात 9:00 | शुक्र: सुबह 7:30 – 11:00 और शाम 4:30 – रात 9:00">
+        🕒 শনি–বৃহঃ: সকাল ৭:৩০ – দুপুর ১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০ | শুক্র: সকাল ৭:৩০ – ১১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০
       </div>
-      <div class="companies">
-        <div class="company">
-          <img src="assets/provet.png" alt="Provet Pharma Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none;background:#2f2d7e">PP</div>
-          <h3>Provet Pharma</h3>
-        </div>
-        <div class="company">
-          <img src="assets/biomed.png" alt="Biomed Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none;background:#0e8a46">BM</div>
-          <h3>Biomed</h3>
-        </div>
-        <div class="company">
-          <img src="assets/himalaya.png" alt="Himalaya Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none;background:#0b6e68">H</div>
-          <h3>Himalaya</h3>
-        </div>
-        <div class="company">
-          <img src="assets/blueway.png" alt="Blueway Biotech Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none;background:#1b3b72">BB</div>
-          <h3>Blueway Biotech</h3>
-        </div>
-        <div class="company">
-          <img src="assets/vetoquinol.png" alt="Vetoquinol Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none;background:#4c8c2b">V</div>
-          <h3>Vetoquinol</h3>
-        </div>
-        <div class="company">
-          <img src="assets/carecame.png" alt="Care Came Remedies Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none;background:#d93829">CC</div>
-          <h3>Care Came Remedies</h3>
-        </div>
-        <div class="company">
-          <img src="assets/hitech.png" alt="Hi-Tech Pharma Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="logo-fallback" style="display:none;background:#26377a">HT</div>
-          <h3>Hi-Tech Pharma</h3>
-        </div>
-      </div>
-    </section>
 
-    <section class="container" id="contact">
-      <div class="section-title">
-        <h2 data-bn="আমাদের শাখাসমূহ ও লোকেশন" data-en="Our Branches & Locations" data-hi="हमारी शाखाएं और लोकेशन">আমাদের শাখাসমূহ ও লোকেশন</h2>
-        <p data-bn="মদনপুর ও খরিবাড়ি শাখার তথ্য" data-en="Madanpur and Kharibari branch details" data-hi="मदनपुर और खड़ीबाड़ी शाखा का विवरण">মদনপুর ও খরিবাড়ি শাখার তথ্য</p>
+      <iframe class="map-frame"
+        title="Madanpur Branch Map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Sarina+Stores+Krishnapur+Madanpur+700128&output=embed">
+      </iframe>
+    </div>
+
+    <div class="branch-card">
+      <h3 data-bn="📍 খরিবাড়ি শাখা" data-en="📍 Kharibari Branch" data-hi="📍 खड़ीबाड़ी शाखा">📍 খরিবাড়ি শাখা</h3>
+      <p>JHX2+652, Badu Rd, Madhyamgram, Kharibari, Kolkata, West Bengal 700128</p>
+
+      <div class="branch-hours"
+           data-bn="🕒 শনি–বৃহঃ: সকাল ৬:৩০ – দুপুর ১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০ | শুক্র: সকাল ৬:৩০ – ১১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০"
+           data-en="🕒 Sat–Thu: 6:30 AM – 1:00 PM & 4:30 PM – 9:00 PM | Fri: 6:30 AM – 11:00 AM & 4:30 PM – 9:00 PM"
+           data-hi="🕒 शनि–गुरु: सुबह 6:30 – दोपहर 1:00 और शाम 4:30 – रात 9:00 | शुक्र: सुबह 6:30 – 11:00 और शाम 4:30 – रात 9:00">
+        🕒 শনি–বৃহঃ: সকাল ৬:৩০ – দুপুর ১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০ | শুক্র: সকাল ৬:৩০ – ১১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০
       </div>
 
-      <div class="branches-grid">
-        <div class="branch-card">
-          <h3 data-bn="📍 মদনপুর শাখা" data-en="📍 Madanpur Branch" data-hi="📍 मदनपुर शाखा">📍 মদনপুর শাখা</h3>
-          <p>Krishnapur Madanpur, West Bengal 700128</p>
-          <div class="branch-hours"
-               data-bn="🕒 শনি–বৃহঃ: সকাল ৭:৩০ – দুপুর ১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০ | শুক্র: সকাল ৭:৩০ – ১১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০"
-               data-en="🕒 Sat–Thu: 7:30 AM – 1:00 PM & 4:30 PM – 9:00 PM | Fri: 7:30 AM – 11:00 AM & 4:30 PM – 9:00 PM"
-               data-hi="🕒 शनि–गुरु: सुबह 7:30 – दोपहर 1:00 और शाम 4:30 – रात 9:00 | शुक्र: सुबह 7:30 – 11:00 और शाम 4:30 – रात 9:00">
-            🕒 শনি–বৃহঃ: সকাল ৭:৩০ – দুপুর ১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০ | শুক্র: সকাল ৭:৩০ – ১১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০
-          </div>
-          <iframe
-            class="map-frame"
-            title="Madanpur Branch Map"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Sarina+Stores+Krishnapur+Madanpur+700128&output=embed">
-          </iframe>
-        </div>
+      <iframe class="map-frame"
+        title="Kharibari Branch Map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Sarina+Stores+Badu+Rd+Madhyamgram+Kharibari+700128&output=embed">
+      </iframe>
+    </div>
 
-        <div class="branch-card">
-          <h3 data-bn="📍 খরিবাড়ি শাখা" data-en="📍 Kharibari Branch" data-hi="📍 खड़ीबाड़ी शाखा">📍 খরিবাড়ি শাখা</h3>
-          <p>JHX2+652, Badu Rd, Madhyamgram, Kharibari, Kolkata, West Bengal 700128</p>
-          <div class="branch-hours"
-               data-bn="🕒 শনি–বৃহঃ: সকাল ৬:৩০ – দুপুর ১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০ | শুক্র: সকাল ৬:৩০ – ১১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০"
-               data-en="🕒 Sat–Thu: 6:30 AM – 1:00 PM & 4:30 PM – 9:00 PM | Fri: 6:30 AM – 11:00 AM & 4:30 PM – 9:00 PM"
-               data-hi="🕒 शनि–गुरु: सुबह 6:30 – दोपहर 1:00 और शाम 4:30 – रात 9:00 | शुक्र: सुबह 6:30 – 11:00 और शाम 4:30 – रात 9:00">
-            🕒 শনি–বৃহঃ: সকাল ৬:৩০ – দুপুর ১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০ | শুক্র: সকাল ৬:৩০ – ১১:০০ ও বিকেল ৪:৩০ – রাত ৯:০০
-          </div>
-          <iframe
-            class="map-frame"
-            title="Kharibari Branch Map"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Sarina+Stores+Badu+Rd+Madhyamgram+Kharibari+700128&output=embed">
-          </iframe>
-        </div>
-      </div>
+  </div>
 
-      <div class="contact-box">
-        <h2 data-bn="যোগাযোগ করুন" data-en="Contact Us" data-hi="संपर्क करें">যোগাযোগ করুন</h2>
-        <p data-bn="শাখা: মদনপুর ও খরিবাড়ি" data-en="Branches: Madanpur & Kharibari" data-hi="शाखाएं: मदनपुर और खड़ीबाड़ी">শাখা: মদনপুর ও খরিবাড়ি</p>
-        <p>📞 9051532464</p>
-        <div class="btn-group">
-          <a href="tel:9051532464" class="call-btn" data-bn="কল করুন" data-en="Call Now" data-hi="अभी कॉल करें">কল করুন</a>
-          <a href="https://wa.me/919051532464?text=Hello%20Sarina%20Stores%2C%20I%20need%20fish%20farming%20guidance." target="_blank" rel="noopener noreferrer" class="wa-btn" data-bn="WhatsApp" data-en="WhatsApp" data-hi="WhatsApp">WhatsApp</a>
-          <a href="https://www.instagram.com/sarina_stores?gwpx=MXEyMWF1emt6YWFkaA==" target="_blank" rel="noopener noreferrer" class="insta-btn">Instagram</a>
-        </div>
-      </div>
-    </section>
-  </main>
+  <div class="contact-box">
+    <h2 data-bn="যোগাযোগ করুন" data-en="Contact Us" data-hi="संपर्क करें">যোগাযোগ করুন</h2>
+    <p data-bn="শাখা: মদনপুর ও খরিবাড়ি"
+       data-en="Branches: Madanpur & Kharibari"
+       data-hi="शाखाएं: मदनपुर और खड़ीबाड़ी">
+      শাখা: মদনপুর ও খরিবাড়ি
+    </p>
 
-  <footer>
-    <h2>Sarina Stores</h2>
-    <p data-bn="মদনপুর ও খরিবাড়ি | 9051532464" data-en="Madanpur & Kharibari | 9051532464" data-hi="मदनपुर और खड़ीबाड़ी | 9051532464">মদনপুর ও খরিবাড়ি | 9051532464</p>
-    <p><a href="https://www.instagram.com/sarina_stores?gwpx=MXEyMWF1emt6YWFkaA==" target="_blank" rel="noopener noreferrer">Instagram: @sarina_stores</a></p>
-    <p>© 2026 Sarina Stores. All Rights Reserved.</p>
-    <p>🌿 Smart Fish Farming Information</p>
-  </footer>
+    <p>📞 9051532464</p>
 
-  <script>
-    function changeLanguage(){
-      const lang = document.getElementById('language').value;
-      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-        el.textContent = el.getAttribute('data-' + lang);
-      });
-      document.documentElement.lang = lang;
+    <div class="btn-group">
+      <a href="tel:9051532464" class="call-btn"
+         data-bn="কল করুন" data-en="Call Now" data-hi="अभी कॉल करें">কল করুন</a>
+
+      <a href="https://wa.me/919051532464?text=Hello%20Sarina%20Stores%2C%20I%20need%20fish%20farming%20guidance."
+         target="_blank" rel="noopener noreferrer"
+         class="wa-btn"
+         data-bn="WhatsApp" data-en="WhatsApp" data-hi="WhatsApp">WhatsApp</a>
+
+      <a href="https://www.instagram.com/sarina_stores?gwpx=MXEyMWF1emt6YWFkaA=="
+         target="_blank" rel="noopener noreferrer"
+         class="insta-btn">Instagram</a>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <h2>Sarina Stores</h2>
+  <p data-bn="মদনপুর ও খরিবাড়ি | 9051532464"
+     data-en="Madanpur & Kharibari | 9051532464"
+     data-hi="मदनपुर और खड़ीबाड़ी | 9051532464">
+    মদনপুর ও খরিবাড়ি | 9051532464
+  </p>
+
+  <p>
+    <a href="https://www.instagram.com/sarina_stores?gwpx=MXEyMWF1emt6YWFkaA=="
+       target="_blank" rel="noopener noreferrer">
+      Instagram: @sarina_stores
+    </a>
+  </p>
+
+  <p>© 2026 Sarina Stores. All Rights Reserved.</p>
+  <p>🌿 Smart Fish Farming Information</p>
+</footer>
+
+<script>
+function changeLanguage(){
+  const lang = document.getElementById('language').value;
+
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+
+  document.documentElement.lang = lang;
+}
+
+// HAL KHATA NOTICE CLOSE FUNCTION
+function closeHalKhata(){
+  const popup = document.getElementById('halKhataPopup');
+
+  if(popup){
+    popup.remove();
+  }
+}
+
+// ESC KEY TO CLOSE NOTICE
+document.addEventListener('keydown',function(event){
+  if(event.key === 'Escape'){
+    closeHalKhata();
+  }
+});
+
+// ANIMATION OBSERVER
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('reveal');
+      observer.unobserve(entry.target);
     }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){
-          entry.target.classList.add('reveal');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {threshold:.12});
-    document.querySelectorAll('.card,.feature,.company').forEach(el => observer.observe(el));
-  </script>
+  });
+}, {threshold:.12});
+
+document.querySelectorAll('.card,.feature,.company').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
 </body>
 </html>
