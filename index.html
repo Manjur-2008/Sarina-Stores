@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0369a1">
 <link rel="icon" type="image/png" href="assets/sarina-logo.png?v=3">
 <meta name="google-site-verification" content="AqzQie50tMv5BBj_hHbxZHmBPlM-MXSmGkoU-zYbdr0" />
-  <title>Sarina Stores | Smart Fish Farming</title>
+<title>Sarina Stores | Smart Fish Farming</title>
 
 <style>
 :root{
@@ -457,16 +457,8 @@ footer a:hover{color:#ffffff;}
   margin-bottom:12px;
 }
 
-.hal-lamp{
-  font-size:35px;
-  margin-bottom:5px;
-}
-
-.hal-top{
-  color:#ffe8a9;
-  font-size:16px;
-  letter-spacing:2px;
-}
+.hal-lamp{font-size:35px;margin-bottom:5px;}
+.hal-top{color:#ffe8a9;font-size:16px;letter-spacing:2px;}
 
 .hal-title{
   font-size:clamp(32px,8vw,42px);
@@ -476,36 +468,11 @@ footer a:hover{color:#ffffff;}
   text-shadow:2px 3px 6px #300000;
 }
 
-.hal-subtitle{
-  font-size:14px;
-  letter-spacing:1px;
-  color:#ffe8b1;
-}
-
-.hal-divider{
-  color:#ffd76b;
-  font-size:23px;
-  margin:15px 0;
-}
-
-.hal-store{
-  color:#ffe08a;
-  font-size:30px;
-  font-weight:900;
-  text-shadow:1px 2px 4px #400000;
-}
-
-.hal-owner{
-  color:#fff0c1;
-  font-size:16px;
-  margin:5px 0 15px;
-}
-
-.hal-address{
-  font-size:15px;
-  line-height:1.9;
-  color:#fff8e5;
-}
+.hal-subtitle{font-size:14px;letter-spacing:1px;color:#ffe8b1;}
+.hal-divider{color:#ffd76b;font-size:23px;margin:15px 0;}
+.hal-store{color:#ffe08a;font-size:30px;font-weight:900;text-shadow:1px 2px 4px #400000;}
+.hal-owner{color:#fff0c1;font-size:16px;margin:5px 0 15px;}
+.hal-address{font-size:15px;line-height:1.9;color:#fff8e5;}
 
 .hal-date{
   background:linear-gradient(135deg,#fff0bd,#ffdf83);
@@ -520,18 +487,71 @@ footer a:hover{color:#ffffff;}
   box-shadow:0 5px 15px rgba(0,0,0,.2);
 }
 
-.hal-invite{
-  margin-top:18px;
-  color:#ffe9b6;
-  font-size:14px;
-  line-height:1.9;
+.hal-invite{margin-top:18px;color:#ffe9b6;font-size:14px;line-height:1.9;}
+.hal-footer{color:#ffdf83;font-size:13px;margin-top:12px;letter-spacing:1px;}
+
+/* ==================================
+   NEW: FISH PROFIT AND LOSS SECTION
+================================== */
+
+.fish-profit-section{
+  background:linear-gradient(135deg,#e0f2fe,#f0fdf4);
+  padding:65px 20px;
 }
 
-.hal-footer{
-  color:#ffdf83;
-  font-size:13px;
-  margin-top:12px;
-  letter-spacing:1px;
+.fish-profit-grid{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+.fish-profit-card{
+  background:#fff;
+  border-radius:18px;
+  padding:23px;
+  box-shadow:var(--shadow);
+  border-bottom:4px solid var(--blue);
+  transition:.3s;
+}
+
+.fish-profit-card:hover{transform:translateY(-5px);}
+.fish-profit-card h3{color:var(--blue);}
+.fish-profit-card .profit{color:#15803d;}
+.fish-profit-card .loss{color:#dc2626;}
+
+/* ==================================
+   NEW: AUTOMATIC FISH VIDEOS
+================================== */
+
+.fish-video-section{
+  max-width:1100px;
+  margin:35px auto;
+  padding:20px;
+}
+
+.fish-video-box{
+  overflow:hidden;
+  border-radius:18px;
+  background:#082f49;
+  box-shadow:var(--shadow);
+}
+
+.fish-video-box video{
+  width:100%;
+  display:block;
+  max-height:350px;
+  object-fit:cover;
+  background:#082f49;
+}
+
+.fish-video-caption{
+  padding:14px;
+  text-align:center;
+  color:white;
+  background:#0369a1;
+  font-weight:bold;
 }
 
 @media(max-width:600px){
@@ -550,10 +570,8 @@ footer a:hover{color:#ffffff;}
   .hero p{font-size:15px}
   .container{padding:45px 16px}
   .section-title h2{font-size:26px}
-
-  .hal-card{
-    padding:27px 17px;
-  }
+  .hal-card{padding:27px 17px}
+  .fish-video-section{padding:12px;margin:20px auto}
 }
 </style>
 </head>
@@ -567,36 +585,21 @@ footer a:hover{color:#ffffff;}
 
 <!-- HAL KHATA NOTICE POPUP -->
 <div id="halKhataPopup" role="dialog" aria-modal="true" aria-labelledby="halTitle">
-
   <div class="hal-card">
-
     <button class="hal-close"
       onclick="closeHalKhata()"
       aria-label="Close Notice">×</button>
 
     <div class="hal-decoration">✦ ❋ ✦ ❋ ✦</div>
-
     <div class="hal-lamp">🪔</div>
-
     <div class="hal-top">সাদর আমন্ত্রণ</div>
 
-    <h2 class="hal-title" id="halTitle">
-      শুভ হালখাতা
-    </h2>
+    <h2 class="hal-title" id="halTitle">শুভ হালখাতা</h2>
 
-    <div class="hal-subtitle">
-      ✨ নতুন বছরের নতুন পথচলা ✨
-    </div>
-
+    <div class="hal-subtitle">✨ নতুন বছরের নতুন পথচলা ✨</div>
     <div class="hal-divider">❖ ❖ ❖</div>
-
-    <div class="hal-store">
-      Sarina Stores
-    </div>
-
-    <div class="hal-owner">
-      পরিচালক: Akher Ali
-    </div>
+    <div class="hal-store">Sarina Stores</div>
+    <div class="hal-owner">পরিচালক: Akher Ali</div>
 
     <div class="hal-address">
       📍 Madanpur,<br>
@@ -619,11 +622,7 @@ footer a:hover{color:#ffffff;}
     </div>
 
     <div class="hal-divider">✦ ❋ ✦ ❋ ✦</div>
-
-    <div class="hal-footer">
-      SARINA STORES • MADANPUR
-    </div>
-
+    <div class="hal-footer">SARINA STORES • MADANPUR</div>
   </div>
 </div>
 
@@ -653,6 +652,7 @@ footer a:hover{color:#ffffff;}
 <nav>
   <a href="#home" data-bn="হোম" data-en="Home" data-hi="होम">হোম</a>
   <a href="#guide" data-bn="মাছ চাষ" data-en="Fish Farming" data-hi="मछली पालन">মাছ চাষ</a>
+  <a href="#fish-profit">মাছের লাভ-ক্ষতি</a>
   <a href="#companies" data-bn="কোম্পানি" data-en="Companies" data-hi="कंपनियां">কোম্পানি</a>
   <a href="#contact" data-bn="যোগাযোগ" data-en="Contact" data-hi="संपर्क">যোগাযোগ</a>
   <a href="https://www.instagram.com/sarina_stores?gwpx=MXEyMWF1emt6YWFkaA=="
@@ -680,6 +680,16 @@ footer a:hover{color:#ffffff;}
   </div>
 </section>
 
+<!-- NEW AUTOMATIC VIDEO 1 -->
+<div class="fish-video-section">
+  <div class="fish-video-box">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="assets/fish-swimming.mp4" type="video/mp4">
+    </video>
+    <div class="fish-video-caption">🐟 পানির নিচে বাস্তব মাছের সাঁতার</div>
+  </div>
+</div>
+
 <main>
 
 <section class="container">
@@ -697,7 +707,6 @@ footer a:hover{color:#ffffff;}
   </div>
 
   <div class="features">
-
     <div class="feature reveal">
       <div class="feature-icon">🐟</div>
       <h3 data-bn="মাছ চাষ" data-en="Fish Farming" data-hi="मछली पालन">মাছ চাষ</h3>
@@ -727,7 +736,6 @@ footer a:hover{color:#ffffff;}
         সঠিক ব্যবস্থাপনার মাধ্যমে উৎপাদন উন্নত করুন।
       </p>
     </div>
-
   </div>
 </section>
 
@@ -746,7 +754,6 @@ footer a:hover{color:#ffffff;}
   </div>
 
   <div class="guide-grid">
-
     <div class="card reveal">
       <div class="card-number">01</div>
       <h3 data-bn="পুকুর প্রস্তুতি" data-en="Pond Preparation" data-hi="तालाब की तैयारी">পুকুর প্রস্তুতি</h3>
@@ -786,7 +793,6 @@ footer a:hover{color:#ffffff;}
         প্রতিদিন মাছের আচরণ ও জলের অবস্থা পর্যবেক্ষণ করুন। মাছ অসুস্থ হলে মৎস্য বিশেষজ্ঞের পরামর্শ নিন।
       </p>
     </div>
-
   </div>
 
   <div class="tip">
@@ -803,6 +809,79 @@ footer a:hover{color:#ffffff;}
   </div>
 </section>
 
+<!-- NEW AUTOMATIC VIDEO 2 -->
+<div class="fish-video-section">
+  <div class="fish-video-box">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="assets/fish-feeding.mp4" type="video/mp4">
+    </video>
+    <div class="fish-video-caption">🍚 মাছকে খাবার দেওয়া</div>
+  </div>
+</div>
+
+<!-- NEW FISH PROFIT AND LOSS CATEGORY -->
+<section class="fish-profit-section" id="fish-profit">
+  <div class="section-title">
+    <h2>🐟 মাছের চাষে লাভ ও ক্ষতি</h2>
+    <p>বিভিন্ন মাছের চাষের সুবিধা ও ঝুঁকি জানুন</p>
+  </div>
+
+  <div class="fish-profit-grid">
+
+    <div class="fish-profit-card">
+      <h3>🐟 রুই মাছ</h3>
+      <p class="profit">✅ লাভ: বাজারে পরিচিত ও চাহিদাসম্পন্ন মাছ। মিশ্র চাষে ভালো বিকল্প।</p>
+      <p class="loss">⚠️ ক্ষতি: অতিরিক্ত পোনা, খাবার ও পানির সমস্যা হলে বৃদ্ধি কমতে পারে।</p>
+    </div>
+
+    <div class="fish-profit-card">
+      <h3>🐟 কাতলা মাছ</h3>
+      <p class="profit">✅ লাভ: দ্রুত বৃদ্ধি পেতে পারে এবং বড় মাছের বাজারমূল্য ভালো হতে পারে।</p>
+      <p class="loss">⚠️ ক্ষতি: উপযুক্ত খাবার ও পানির মান বজায় না রাখলে উৎপাদন কমে যায়।</p>
+    </div>
+
+    <div class="fish-profit-card">
+      <h3>🐟 মৃগেল মাছ</h3>
+      <p class="profit">✅ লাভ: রুই-কাতলার সঙ্গে মিশ্র চাষে উপযোগী।</p>
+      <p class="loss">⚠️ ক্ষতি: পুকুরের তলদেশের পরিবেশ খারাপ হলে সমস্যা হতে পারে।</p>
+    </div>
+
+    <div class="fish-profit-card">
+      <h3>🐠 তেলাপিয়া মাছ</h3>
+      <p class="profit">✅ লাভ: তুলনামূলক দ্রুত বৃদ্ধি এবং নিয়মিত বাজারের সুযোগ।</p>
+      <p class="loss">⚠️ ক্ষতি: অতিরিক্ত বংশবৃদ্ধি ও ঘনত্ব নিয়ন্ত্রণ না করলে উৎপাদন কমতে পারে।</p>
+    </div>
+
+    <div class="fish-profit-card">
+      <h3>🐟 পাঙ্গাস মাছ</h3>
+      <p class="profit">✅ লাভ: বাণিজ্যিকভাবে বড় পরিমাণে উৎপাদনের সুযোগ।</p>
+      <p class="loss">⚠️ ক্ষতি: খাবারের খরচ বেশি হতে পারে এবং বাজারদর ওঠানামা করে।</p>
+    </div>
+
+    <div class="fish-profit-card">
+      <h3>🐟 মাগুর মাছ</h3>
+      <p class="profit">✅ লাভ: বাজারে ভালো দাম পাওয়ার সম্ভাবনা রয়েছে।</p>
+      <p class="loss">⚠️ ক্ষতি: পোনা, পরিচর্যা ও রোগ নিয়ন্ত্রণে বিশেষ নজর প্রয়োজন।</p>
+    </div>
+
+  </div>
+
+  <div class="tip" style="max-width:1100px;margin:30px auto 0">
+    <h3>💡 মনে রাখবেন</h3>
+    <p>লাভ বা ক্ষতি নির্ভর করে পোনার দাম, খাবার, পুকুরের আয়তন, মৃত্যুহার, পরিচর্যা ও স্থানীয় বাজারদরের ওপর। এখানে নির্দিষ্ট লাভের নিশ্চয়তা দেওয়া হচ্ছে না।</p>
+  </div>
+</section>
+
+<!-- NEW AUTOMATIC VIDEO 3 -->
+<div class="fish-video-section">
+  <div class="fish-video-box">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="assets/fish-pond.mp4" type="video/mp4">
+    </video>
+    <div class="fish-video-caption">🌊 পুকুরের পানিতে মাছের চলাচল</div>
+  </div>
+</div>
+
 <section class="companies-section" id="companies">
   <div class="section-title">
     <h2 data-bn="আমাদের কোম্পানি" data-en="Our Companies" data-hi="हमारी कंपनियां">আমাদের কোম্পানি</h2>
@@ -814,7 +893,6 @@ footer a:hover{color:#ffffff;}
   </div>
 
   <div class="companies">
-
     <div class="company">
       <img src="assets/provet.png" alt="Provet Pharma Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
       <div class="logo-fallback" style="display:none;background:#2f2d7e">PP</div>
@@ -856,12 +934,10 @@ footer a:hover{color:#ffffff;}
       <div class="logo-fallback" style="display:none;background:#26377a">HT</div>
       <h3>Hi-Tech Pharma</h3>
     </div>
-
   </div>
 </section>
 
 <section class="container" id="contact">
-
   <div class="section-title">
     <h2 data-bn="আমাদের শাখাসমূহ ও লোকেশন"
         data-en="Our Branches & Locations"
@@ -876,7 +952,6 @@ footer a:hover{color:#ffffff;}
   </div>
 
   <div class="branches-grid">
-
     <div class="branch-card">
       <h3 data-bn="📍 মদনপুর শাখা" data-en="📍 Madanpur Branch" data-hi="📍 मदनपुर शाखा">📍 মদনপুর শাখা</h3>
       <p>Krishnapur Madanpur, West Bengal 700128</p>
@@ -914,7 +989,6 @@ footer a:hover{color:#ffffff;}
         src="https://www.google.com/maps?q=Sarina+Stores+Badu+Rd+Madhyamgram+Kharibari+700128&output=embed">
       </iframe>
     </div>
-
   </div>
 
   <div class="contact-box">
@@ -941,8 +1015,8 @@ footer a:hover{color:#ffffff;}
          class="insta-btn">Instagram</a>
     </div>
   </div>
-
 </section>
+
 </main>
 
 <footer>
