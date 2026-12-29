@@ -389,116 +389,6 @@ footer a:hover{color:#ffffff;}
 }
 
 /* ==================================
-   SARINA STORES HAL KHATA NOTICE
-================================== */
-
-#halKhataPopup{
-  position:fixed;
-  inset:0;
-  z-index:999999;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  background:rgba(20,0,0,.82);
-  backdrop-filter:blur(7px);
-  -webkit-backdrop-filter:blur(7px);
-}
-
-.hal-card{
-  position:relative;
-  width:100%;
-  max-width:390px;
-  max-height:90vh;
-  overflow-y:auto;
-  text-align:center;
-  padding:30px 22px;
-  border:5px double #f5cf70;
-  border-radius:20px;
-  color:#fff4d6;
-  background:
-    radial-gradient(circle at top,#9e2720 0%,transparent 55%),
-    linear-gradient(145deg,#650000,#bd1717,#790000);
-  box-shadow:
-    0 0 20px rgba(255,190,50,.35),
-    0 15px 50px rgba(0,0,0,.5);
-  animation:halEntry .7s ease;
-}
-
-@keyframes halEntry{
-  from{
-    opacity:0;
-    transform:scale(.75) translateY(30px);
-  }
-  to{
-    opacity:1;
-    transform:scale(1) translateY(0);
-  }
-}
-
-.hal-close{
-  position:absolute;
-  top:10px;
-  right:10px;
-  width:35px;
-  height:35px;
-  border:1px solid #ffe08a;
-  border-radius:50%;
-  background:#590000;
-  color:#fff;
-  font-size:25px;
-  line-height:1;
-  cursor:pointer;
-  transition:.3s;
-}
-
-.hal-close:hover{
-  background:#ffdf83;
-  color:#790000;
-  transform:rotate(90deg);
-}
-
-.hal-decoration{
-  color:#ffdf83;
-  font-size:20px;
-  letter-spacing:5px;
-  margin-bottom:12px;
-}
-
-.hal-lamp{font-size:35px;margin-bottom:5px;}
-.hal-top{color:#ffe8a9;font-size:16px;letter-spacing:2px;}
-
-.hal-title{
-  font-size:clamp(32px,8vw,42px);
-  color:#ffe08a;
-  margin:10px 0;
-  font-weight:900;
-  text-shadow:2px 3px 6px #300000;
-}
-
-.hal-subtitle{font-size:14px;letter-spacing:1px;color:#ffe8b1;}
-.hal-divider{color:#ffd76b;font-size:23px;margin:15px 0;}
-.hal-store{color:#ffe08a;font-size:30px;font-weight:900;text-shadow:1px 2px 4px #400000;}
-.hal-owner{color:#fff0c1;font-size:16px;margin:5px 0 15px;}
-.hal-address{font-size:15px;line-height:1.9;color:#fff8e5;}
-
-.hal-date{
-  background:linear-gradient(135deg,#fff0bd,#ffdf83);
-  color:#850000;
-  border:2px solid #fff6d5;
-  border-radius:13px;
-  padding:14px 8px;
-  margin-top:20px;
-  font-size:17px;
-  font-weight:900;
-  line-height:1.9;
-  box-shadow:0 5px 15px rgba(0,0,0,.2);
-}
-
-.hal-invite{margin-top:18px;color:#ffe9b6;font-size:14px;line-height:1.9;}
-.hal-footer{color:#ffdf83;font-size:13px;margin-top:12px;letter-spacing:1px;}
-
-/* ==================================
    NEW: FISH PROFIT AND LOSS SECTION
 ================================== */
 
@@ -578,7 +468,6 @@ footer a:hover{color:#ffffff;}
   .hero p{font-size:15px}
   .container{padding:45px 16px}
   .section-title h2{font-size:26px}
-  .hal-card{padding:27px 17px}
   .fish-video-section{padding:12px;margin:20px auto}
 }
 </style>
@@ -590,49 +479,6 @@ footer a:hover{color:#ffffff;}
      alt="" aria-hidden="true"
      class="center-watermark"
      onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'center-watermark-text',textContent:'Sarina Stores'}));">
-
-<!-- HAL KHATA NOTICE POPUP -->
-<div id="halKhataPopup" role="dialog" aria-modal="true" aria-labelledby="halTitle">
-  <div class="hal-card">
-    <button class="hal-close"
-      onclick="closeHalKhata()"
-      aria-label="Close Notice">×</button>
-
-    <div class="hal-decoration">✦ ❋ ✦ ❋ ✦</div>
-    <div class="hal-lamp">🪔</div>
-    <div class="hal-top">সাদর আমন্ত্রণ</div>
-
-    <h2 class="hal-title" id="halTitle">শুভ হালখাতা</h2>
-
-    <div class="hal-subtitle">✨ নতুন বছরের নতুন পথচলা ✨</div>
-    <div class="hal-divider">❖ ❖ ❖</div>
-    <div class="hal-store">Sarina Stores</div>
-    <div class="hal-owner">পরিচালক: Akher Ali</div>
-
-    <div class="hal-address">
-      📍 Madanpur,<br>
-      Near Madanpur Play Ground,<br>
-      KOL - 700128
-    </div>
-
-    <div class="hal-divider">🌺 ❖ 🌺</div>
-
-    <div class="hal-date">
-      📅 ২৯শে ডিসেম্বর, ২০২৬<br>
-      মঙ্গলবার<br>
-      ১৩ই পৌষ, ১৪৩৩ বঙ্গাব্দ
-    </div>
-
-    <div class="hal-invite">
-      আপনাদের সকলকে জানাই<br>
-      আন্তরিক আমন্ত্রণ ও শুভেচ্ছা।<br>
-      <strong>আপনাদের উপস্থিতি একান্ত কাম্য।</strong>
-    </div>
-
-    <div class="hal-divider">✦ ❋ ✦ ❋ ✦</div>
-    <div class="hal-footer">SARINA STORES • MADANPUR</div>
-  </div>
-</div>
 
 <header>
   <div class="brand">
@@ -1139,22 +985,6 @@ function changeLanguage(){
 
   document.documentElement.lang = lang;
 }
-
-// HAL KHATA NOTICE CLOSE FUNCTION
-function closeHalKhata(){
-  const popup = document.getElementById('halKhataPopup');
-
-  if(popup){
-    popup.remove();
-  }
-}
-
-// ESC KEY TO CLOSE NOTICE
-document.addEventListener('keydown',function(event){
-  if(event.key === 'Escape'){
-    closeHalKhata();
-  }
-});
 
 // ANIMATION OBSERVER
 const observer = new IntersectionObserver(entries => {
